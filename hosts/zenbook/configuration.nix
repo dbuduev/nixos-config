@@ -182,6 +182,13 @@ in {
   # and swaylock's PAM service. User config: home/niri/config.kdl.
   programs.niri.enable = true;
 
+  # NixOS stamps TZDIR=<tzdata store path> onto the niri.service override it
+  # generates, and everything launched from niri (fuzzel, terminals, apps)
+  # inherits it. Flatpak only recognises /etc/localtime's target when TZDIR is
+  # /etc/zoneinfo (the normal login-session value); otherwise it silently
+  # starts every app in UTC. Takes effect on the next niri login.
+  systemd.user.services.niri.environment.TZDIR = "/etc/zoneinfo";
+
   # Polkit authentication agent for the niri session: draws the password
   # dialog when a GUI app asks for privileges. Tied to niri.service so it never
   # runs under GNOME, whose shell has its own agent built in.
