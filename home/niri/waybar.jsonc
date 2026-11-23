@@ -30,6 +30,10 @@
   "battery": {
     "format": "bat {capacity}%",
     "format-charging": "chg {capacity}%",
+    // Main battery only (there is also a HID peripheral battery).
+    "bat": "BAT0",
+    // Hover pop-up: time left / until full, power draw, wear level.
+    "tooltip-format": "{timeTo}\nPower: {power:.1f} W\nCharge: {capacity}%\nHealth: {health}% of design capacity",
     "states": {
       "warning": 25,
       "critical": 10
