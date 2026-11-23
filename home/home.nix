@@ -80,6 +80,8 @@ in {
       # nix related
       #
       alejandra
+      manix
+      nix-diff
 
       btop # replacement of htop/nmon
       iotop # io monitoring
