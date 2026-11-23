@@ -149,12 +149,12 @@ binds {
     Mod+Ctrl+K { focus-monitor-up; }
     Mod+Ctrl+L { focus-monitor-right; }
     Mod+Ctrl+Shift+H { move-window-to-monitor-left; }
-    Mod+Ctrl+Shift+J { move-window-to-monitor-down; }
-    Mod+Ctrl+Shift+K { move-window-to-monitor-up; }
+    Mod+Ctrl+Shift+J hotkey-overlay-title="Move Window to Display Below" { move-window-to-monitor-down; }
+    Mod+Ctrl+Shift+K hotkey-overlay-title="Move Window to Display Above" { move-window-to-monitor-up; }
     Mod+Ctrl+Shift+L { move-window-to-monitor-right; }
     Mod+Alt+Shift+H { move-workspace-to-monitor-left; }
-    Mod+Alt+Shift+J { move-workspace-to-monitor-down; }
-    Mod+Alt+Shift+K { move-workspace-to-monitor-up; }
+    Mod+Alt+Shift+J hotkey-overlay-title="Move Workspace to Display Below" { move-workspace-to-monitor-down; }
+    Mod+Alt+Shift+K hotkey-overlay-title="Move Workspace to Display Above" { move-workspace-to-monitor-up; }
     Mod+Alt+Shift+L { move-workspace-to-monitor-right; }
 
     // Workspaces. Niri's are dynamic (one empty workspace always trails the
