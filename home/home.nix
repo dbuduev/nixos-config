@@ -82,6 +82,7 @@ in {
       alejandra
       manix
       nix-diff
+      nix-tree
 
       btop # replacement of htop/nmon
       iotop # io monitoring
