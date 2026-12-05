@@ -550,6 +550,9 @@ in {
   home.file.".config/ghostty/config" = {
     source = ./ghostty/config;
   };
+  home.file.".config/ghostty/tabs.css" = {
+    source = ./ghostty/tabs.css;
+  };
 
   # Niri session (selectable in GDM on zenbook; see programs.niri there).
   home.file.".config/niri/config.kdl" = lib.mkIf (!isHeadless) {

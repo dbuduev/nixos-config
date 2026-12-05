@@ -14,7 +14,10 @@ window-decoration = none
 # Toggle decorations back on at runtime if ever needed.
 keybind = ctrl+shift+d=toggle_window_decorations
 gtk-titlebar-hide-when-maximized = true
-gtk-tabs-location = hidden
+# Tabs show as a slim strip along the bottom edge: one segment per tab, the
+# active one highlighted (styled in tabs.css, deployed next to this file).
+gtk-tabs-location = bottom
+gtk-custom-css = tabs.css
 keybind = ctrl+shift+b=toggle_tab_overview
 
 # Breathing room between terminal text and the window edge (default 2).

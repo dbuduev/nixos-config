@@ -1,0 +1,40 @@
+/* Slim tab strip: one thin segment per tab, active one highlighted
+   (same colours as niri's tab indicator). Titles and buttons are hidden. */
+tabbar .box {
+  min-height: 0;
+  padding: 0;
+  background: none;
+}
+tabbar tabbox {
+  min-height: 0;
+  padding: 0;
+}
+tabbar tab {
+  min-height: 5px;
+  padding: 0;
+  margin: 0 1px;
+  border-radius: 0;
+  box-shadow: none;
+  background-color: #505050;
+}
+tabbar tab:selected {
+  background-color: #7fc8ff;
+}
+tabbar tab label {
+  font-size: 0;
+  min-height: 0;
+}
+tabbar tab button,
+tabbar tab image,
+tabbar tab indicator {
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  opacity: 0;
+  -gtk-icon-size: 0;
+}
+tabbar separator {
+  min-width: 0;
+  background: none;
+}
