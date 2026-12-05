@@ -167,6 +167,10 @@ binds {
     Mod+Shift+2 { move-window-to-workspace 2; }
     Mod+Shift+3 { move-window-to-workspace 3; }
     Mod+Shift+4 { move-window-to-workspace 4; }
+    // Next / previous workspace on the current display, in number order
+    // (reads as > and <). No wrap: stops at 1 and at the trailing empty one.
+    Mod+Period         { focus-workspace-down; }
+    Mod+Comma          { focus-workspace-up; }
     Mod+Page_Down      { focus-workspace-down; }
     Mod+Page_Up        { focus-workspace-up; }
     Mod+Ctrl+Page_Down { move-window-to-workspace-down; }

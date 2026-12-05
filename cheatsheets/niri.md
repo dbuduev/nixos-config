@@ -77,7 +77,7 @@ Bindings reflect `home/niri/config.kdl`. They follow the PaperWM conventions
 |---|---|
 | Jump to workspace 1–4 | `Super+1` … `Super+4` |
 | Send window to workspace 1–4 (follows) | `Super+Shift+1` … `Super+Shift+4` |
-| Workspace down / up | `Super+PageDown` / `Super+PageUp` |
+| Next / previous workspace (this display) | `Super+.` / `Super+,` (or `Super+PageDown` / `Super+PageUp`) |
 | Move window to workspace down / up | `Super+Ctrl+PageDown` / `Super+Ctrl+PageUp` |
 | Previous workspace | ``Super+` `` |
 
