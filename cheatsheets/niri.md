@@ -84,6 +84,10 @@ Bindings reflect `home/niri/config.kdl`. They follow the PaperWM conventions
 > ≠ Workspaces are dynamic and per display: there is always exactly one empty
 > workspace after the used ones, and an index past the end lands on it.
 
+> Workspaces 1 and 2 are named `work` and `personal` and always exist. At
+> login `niri-startup-layout` opens Brave's work profile on the first and the
+> personal profile on the second (`hosts/zenbook/niri-startup-layout.sh`).
+
 ## Floating
 
 | Action | Binding |

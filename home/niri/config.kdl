@@ -72,9 +72,18 @@ layout {
     }
 }
 
+// Named workspaces: always present (even when empty), in this order, so they
+// are workspaces 1 and 2 on the display they live on (Mod+1 / Mod+2).
+// Further workspaces stay dynamic and follow them.
+workspace "work"
+workspace "personal"
+
 // Session companions (all installed by hosts/zenbook/configuration.nix).
 spawn-at-startup "waybar"
 spawn-at-startup "mako"
+// Login layout: Brave "work" and "personal" profiles on their workspaces
+// (hosts/zenbook/niri-startup-layout.sh).
+spawn-at-startup "niri-startup-layout"
 // Lock after 10 min idle (matches GNOME's idle-delay) and before suspend,
 // so closing the lid never leaves an unlocked session.
 spawn-at-startup "swayidle" "-w" "timeout" "600" "swaylock -f" "before-sleep" "swaylock -f"

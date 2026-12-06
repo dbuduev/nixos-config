@@ -275,6 +275,28 @@ in {
     ];
   };
 
+  # devvm: the headless QEMU dev VM, started with the host. It is a user unit
+  # of dennisb (the VM disk and SSH forward are his), and lingering starts his
+  # user manager at boot instead of at first login, so the VM is up before
+  # anyone logs in and survives logging out. It runs the VM last built with
+  # `just vm-build` (the repo's ./result link) and is skipped if that is
+  # missing. Stop it from inside the guest (`sudo poweroff`): stopping the unit
+  # kills QEMU without a guest shutdown.
+  users.users.dennisb.linger = true;
+  systemd.user.services.devvm = {
+    description = "devvm (headless QEMU dev VM)";
+    wantedBy = ["default.target"];
+    unitConfig = {
+      ConditionUser = "dennisb";
+      ConditionPathExists = "/home/shared/projects/nixos-config/result/bin/run-devvm-vm";
+    };
+    environment.QEMU_OPTS = "-display none";
+    serviceConfig = {
+      WorkingDirectory = "/home/shared/projects/nixos-config";
+      ExecStart = "/home/shared/projects/nixos-config/result/bin/run-devvm-vm";
+    };
+  };
+
   users.users.coder = {
     isNormalUser = true;
     description = "coder";
@@ -302,6 +324,13 @@ in {
       name = "devvm-term";
       runtimeInputs = [openssh fuzzel libnotify ghostty gawk];
       text = builtins.readFile ./devvm-term.sh;
+    })
+    # Opens the login layout in niri (Brave profiles and a devvm terminal on
+    # named workspaces).
+    (writeShellApplication {
+      name = "niri-startup-layout";
+      runtimeInputs = [jq coreutils ghostty just openssh libnotify];
+      text = builtins.readFile ./niri-startup-layout.sh;
     })
     ripgrep
     fd
