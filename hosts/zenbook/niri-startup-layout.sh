@@ -36,7 +36,7 @@ new_window_ids() {
 }
 
 # Wait for new windows matching $1 (relative to the id list $3) and move them
-# to workspace $2, leaving the focus where it is.
+# to workspace $2 as full-width columns, leaving the focus where it is.
 place_new_windows() {
   local pattern=$1 workspace=$2 before=$3 new="" id
 
@@ -56,6 +56,9 @@ place_new_windows() {
 
   for id in $new; do
     niri msg action move-window-to-workspace --window-id "$id" --focus false "$workspace"
+    # Full-width column, like Mod+F. Set as a width rather than toggled, so
+    # it comes out the same whatever width the window opened at.
+    niri msg action set-window-width --id "$id" "100%"
   done
 }
 
