@@ -116,11 +116,11 @@ in {
       # python3.withPackages (ps: [ ps.requests ]) instead of pip.
       python3
 
-      #
       # image and document rendering
       imagemagick # 'magick' and 'convert' commands
       ghostscript # 'gs' command
       tectonic # LaTeX rendering
+      poppler-utils # pdftotext, pdftoppm and friends, for reading PDF documents.
 
       # Mermaid diagrams
       mermaid-cli # For 'mmdc' command
