@@ -149,6 +149,10 @@ in {
       gnomeExtensions.paperwm # scrollable tiling inside GNOME (trial)
     ]
     ++ (with unstable-pkgs; [
+      # Python
+      basedpyright # LSP: types, completion, navigation
+      ruff # LSP + CLI: lint, format, import sorting
+
       # Go
       gopls
       gops
@@ -429,7 +433,26 @@ in {
         formatter.command = "janet-format";
         language-servers = ["janet-lsp"];
       }
+      {
+        name = "python";
+        auto-format = true;
+        formatter = {
+          command = "ruff";
+          args = ["format" "-"];
+        };
+        language-servers = ["basedpyright" "ruff"];
+      }
     ];
+    languages.language-server.basedpyright = {
+      command = "basedpyright-langserver";
+      args = ["--stdio"];
+      # Default mode ("recommended") is noisy on untyped code.
+      config.basedpyright.analysis.typeCheckingMode = "standard";
+    };
+    languages.language-server.ruff = {
+      command = "ruff";
+      args = ["server"];
+    };
     languages.language-server.janet-lsp = {
       command = "janet-lsp";
     };
