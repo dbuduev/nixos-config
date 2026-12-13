@@ -192,6 +192,25 @@ in {
   # Polkit authentication agent for the niri session: draws the password
   # dialog when a GUI app asks for privileges. Tied to niri.service so it never
   # runs under GNOME, whose shell has its own agent built in.
+  # Top bar for the niri session. A unit rather than a niri spawn-at-startup
+  # so that it comes back by itself if it crashes or is killed, and its output
+  # lands in the journal (`journalctl --user -u waybar`). Config:
+  # home/niri/waybar.jsonc; reload it with `pkill -SIGUSR2 waybar`.
+  systemd.user.services.waybar = {
+    description = "Waybar (niri session)";
+    wantedBy = ["niri.service"];
+    after = ["niri.service"];
+    partOf = ["niri.service"];
+    # Keep the session PATH that niri imported into the user manager, so the
+    # bar's on-click commands (ghostty, nmtui) resolve.
+    enableDefaultPath = false;
+    serviceConfig = {
+      ExecStart = "${pkgs.waybar}/bin/waybar";
+      Restart = "always";
+      RestartSec = 2;
+    };
+  };
+
   systemd.user.services.polkit-gnome-agent = {
     description = "Polkit authentication agent (niri session)";
     wantedBy = ["niri.service"];

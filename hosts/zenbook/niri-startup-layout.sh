@@ -105,10 +105,13 @@ open_devvm_terminal() {
 
 # The terminal waits for the VM in the background so Brave is not held up.
 open_devvm_terminal &
+terminal_job=$!
 
 for entry in "${BRAVE_PROFILES[@]}"; do
   open_brave_profile "${entry%%:*}" "${entry#*:}"
 done
 
-wait
+# Wait for the terminal placement only: a bare `wait` would also wait for the
+# Brave process started above, which runs for the whole session.
+wait "$terminal_job"
 niri msg action focus-workspace "${BRAVE_PROFILES[0]#*:}"

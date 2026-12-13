@@ -79,7 +79,8 @@ workspace "work"
 workspace "personal"
 
 // Session companions (all installed by hosts/zenbook/configuration.nix).
-spawn-at-startup "waybar"
+// (waybar is not spawned here: it runs as the `waybar` user unit, tied to
+// niri.service, so it is restarted if it ever dies.)
 spawn-at-startup "mako"
 // Login layout: Brave "work" and "personal" profiles on their workspaces
 // (hosts/zenbook/niri-startup-layout.sh).
