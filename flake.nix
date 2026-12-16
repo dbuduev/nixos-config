@@ -70,5 +70,17 @@
         isHeadless = true;
       };
     };
+
+    # Project starters: nix flake init -t /home/shared/projects/nixos-config#rust
+    templates = {
+      rust = {
+        path = ./templates/rust;
+        description = "Rust dev shell: toolchain from rust-toolchain.toml, loaded by direnv";
+      };
+      koka = {
+        path = ./templates/koka;
+        description = "Koka development shell";
+      };
+    };
   };
 }

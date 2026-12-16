@@ -1,0 +1,5 @@
+[toolchain]
+# "stable" resolves to the newest stable in the locked rust-overlay;
+# pin an exact version (e.g. "1.90.0") for reproducible builds.
+channel = "stable"
+components = ["rustfmt", "clippy", "rust-src", "rust-analyzer"]
