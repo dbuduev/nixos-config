@@ -1,0 +1,9 @@
+% pandoc, markdown, pdf
+
+# Convert a Markdown file to PDF (typst engine)
+f="<md_file>"; pandoc "$f" -o "${f%.md}.pdf" --pdf-engine=typst -V mainfont="Libertinus Serif"
+
+# Convert a Markdown file to PDF (tectonic / LaTeX engine)
+f="<md_file>"; pandoc "$f" -o "${f%.md}.pdf" --pdf-engine=tectonic
+
+$ md_file: find . -maxdepth 3 -name '*.md' -not -path '*/.git/*' | sed 's|^\./||' --- --preview 'bat --color=always --style=plain {}'
