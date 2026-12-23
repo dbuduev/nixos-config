@@ -1,0 +1,4 @@
+% niri
+
+# set worspace name
+niri msg action set-workspace-name --workspace <index> <name>
