@@ -83,6 +83,7 @@ in {
       manix
       nix-diff
       nix-tree
+      nixos-option
 
       btop # replacement of htop/nmon
       iotop # io monitoring
