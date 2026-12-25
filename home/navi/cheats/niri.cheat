@@ -2,3 +2,6 @@
 
 # set worspace name
 niri msg action set-workspace-name --workspace <index> <name>
+
+# move workspace
+ niri msg action move-workspace-to-index --reference <from> <to>
