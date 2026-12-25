@@ -123,6 +123,7 @@ in {
       tectonic # LaTeX rendering
       poppler-utils # pdftotext, pdftoppm and friends, for reading PDF documents.
       typst # PDF engine for pandoc (--pdf-engine=typst)
+      feh # CLI image viewer
 
       # Mermaid diagrams
       mermaid-cli # For 'mmdc' command
